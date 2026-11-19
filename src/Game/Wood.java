@@ -10,7 +10,7 @@ public class Wood extends Item{
 
 	@Override
 	public void use() {
-		if (Game.getCurrentRoom().getName().equals("AbadondonedVillage")) {
+		if (Game.getCurrentRoom().getName().equals("AbandonedVillage")) {
 			if (usedWood) {
 				Game.print("You already rebuilt the ladder with the wood!");
 			} else {

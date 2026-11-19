@@ -17,7 +17,7 @@ public class World {
 		Room mushroomForest = new Room("MushroomForest");
 		Item fan = new Item("fan"); 
 		Item sleepingBag = new Item("sleepingbag");
-		Item lantern = new Item("Lantern");
+		Item lantern = new Item("lantern");
 		Item fish = new Item("fish");
 		Item chair = new Item("chair");
 		Item tacklebox = new Tacklebox();

@@ -16,7 +16,7 @@ public class Tacklebox extends Item {
 			if (openTacklebox == false) {
 				Game.print("You open the super heavy tacklebox! It starts to float away but as it is flying it flips and drops out a hammer and a not magical key!");
 				Game.getCurrentRoom().addItem(new Hammer());
-				Game.getCurrentRoom().addItem(new Item("notMagicalKey"));
+				Game.getCurrentRoom().addItem(new Item("notmagicalkey"));
 				openTacklebox = true;
 			} else {
 				Game.print("The tacklebox flew away remember!");

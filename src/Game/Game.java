@@ -113,17 +113,16 @@ public class Game {
 			}
 		}
 	}
+	
+	public static Item findItem(String n) {
+		for(Item i: inventory) {
+			if(i.getItem().equals(n)) 
+				return i;
+		}	return null;
+	}
 
 	public static void useItem(String n) {
-		int i = 0;
-		Item item = null;
-		while (i < inventory.size()) {
-			if (n.equals(inventory.get(i).getItem())) {
-				item = inventory.get(i);
-				item.use();
-			}
-			i++;
-		}
+		Item item = findItem(n);
 		if (item == null) {
 			if (Room.items.containsKey(n)) {
 				item = Room.items.get(n);
@@ -131,19 +130,13 @@ public class Game {
 			} else {
 				Game.print("You don't see that item anywhere");
 			}
+		} else {
+			item.use();
 		}
 	}
 
 	public static void openItem(String n) {
-		int i = 0;
-		Item item = null;
-		while (i < inventory.size()) {
-			if (n.equals(inventory.get(i).getItem())) {
-				item = inventory.get(i);
-				item.open();
-			}
-			i++;
-		}
+		Item item = findItem(n);
 		if (item == null) {
 			if (Room.items.containsKey(n)) {
 				item = Room.items.get(n);
@@ -151,19 +144,13 @@ public class Game {
 			} else {
 				Game.print("You don't see that item anywhere");
 			}
+		} else {
+			item.use();
 		}
 	}
 
 	public static void closeItem(String n) {
-		int i = 0;
-		Item item = null;
-		while (i < inventory.size()) {
-			if (n.equals(inventory.get(i).getItem())) {
-				item = inventory.get(i);
-				item.close();
-			}
-			i++;
-		}
+		Item item = findItem(n);
 		if (item == null) {
 			if (Room.items.containsKey(n)) {
 				item = Room.items.get(n);
@@ -171,19 +158,14 @@ public class Game {
 			} else {
 				Game.print("You don't see that item anywhere");
 			}
+		} else {
+			item.use();
 		}
 	}
+
 
 	public static void readItem(String n) {
-		int i = 0;
-		Item item = null;
-		while (i < inventory.size()) {
-			if (n.equals(inventory.get(i).getItem())) {
-				item = inventory.get(i);
-				item.read();
-			}
-			i++;
-		}
+		Item item = findItem(n);
 		if (item == null) {
 			if (Room.items.containsKey(n)) {
 				item = Room.items.get(n);
@@ -191,10 +173,11 @@ public class Game {
 			} else {
 				Game.print("You don't see that item anywhere");
 			}
+		} else {
+			item.use();
 		}
 	}
 
-	
 
 	public static void talkNPC(String n) {
 		NPC x = currentRoom.getNpc();
