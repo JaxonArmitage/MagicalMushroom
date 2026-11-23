@@ -90,6 +90,10 @@ public class Room implements Serializable {
 		return npc;
 	}
 
+	public String getNpcName() {
+		return npc.getName();
+	}
+	
 	public void setNpc(NPC npc) {
 		this.npc = npc;
 	}

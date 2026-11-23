@@ -10,7 +10,7 @@ public class MushroomGod extends NPC {
 	@Override
 	public void talk() {
 		if (convoNumber == 0) {
-			say("Hello little one. How may my mushrooms be of service to you?");
+			say("Hello little one. I've been in this forest for eternity... Its a little chilly and my stem hurts from standing for so long... ANYWAYS how may my mushrooms be of service to you?");
 			String[] responses = { "Let me touch your cap!", "May I pray to you!", "How do I get out of here!" };
 			int option = getResponse(responses);
 			switch (option) {
@@ -236,4 +236,15 @@ public class MushroomGod extends NPC {
 		}
 	}
 
+	@Override
+	public void give(Item i) {
+		if(i.getItem().equals("sleepingbag")) {
+			say("Wow! that looks nice and cozy! Thank you so much! Here is one of my prized posessions! A magical spyglass that can be used to see and interact with the past!");
+			Game.inventory.remove(i);
+			Game.inventory.add(new Item("magicalspyglass"));
+		} else {
+			say("I don't want that!");
+		}
+	}
+	
 }

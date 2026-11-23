@@ -113,12 +113,26 @@ public class Game {
 			}
 		}
 	}
-	
+
 	public static Item findItem(String n) {
-		for(Item i: inventory) {
-			if(i.getItem().equals(n)) 
+		for (Item i : inventory) {
+			if (i.getItem().equals(n))
 				return i;
-		}	return null;
+		}
+		return null;
+	}
+
+	public static NPC findNPC(String n) {
+		NPC guy = currentRoom.getNpc();
+		if (guy == null) {
+			Game.print("There is nobody in this room!");
+			return null;
+		} else if (guy.getName().equals(n)) {
+			return guy;
+		} else {
+			Game.print("That person isn't in this room");
+		}
+		return null;
 	}
 
 	public static void useItem(String n) {
@@ -163,7 +177,6 @@ public class Game {
 		}
 	}
 
-
 	public static void readItem(String n) {
 		Item item = findItem(n);
 		if (item == null) {
@@ -178,12 +191,23 @@ public class Game {
 		}
 	}
 
+	public static void giveItem(String i, String n) {
+		Item item = findItem(i);
+		if (item == null) {
+			Game.print("You don't have that item in your inventory!");
+		} else {
+			NPC npc = findNPC(n);
+			if (npc != null) {
+				npc.give(item);
+			}
+		}
+	}
 
 	public static void talkNPC(String n) {
 		NPC x = currentRoom.getNpc();
 		if (x == null) {
 			Game.print("There is no NPC in this room!");
-		} else if(!n.equals(x.getName())) {
+		} else if (!n.equals(x.getName())) {
 			Game.print("That NPC is not in this room!");
 		} else {
 			x.talk();
@@ -317,23 +341,29 @@ public class Game {
 					} else {
 						Game.print("open what?");
 					}
-				}  else if (separate[0].equals("close")) {
+				} else if (separate[0].equals("close")) {
 					if (separate.length > 1) {
 						closeItem(separate[1]);
 					} else {
 						Game.print("close what?");
 					}
-				}   else if (separate[0].equals("read")) {
+				} else if (separate[0].equals("read")) {
 					if (separate.length > 1) {
 						readItem(separate[1]);
 					} else {
 						Game.print("read what?");
 					}
-				}   else if(separate[0].equals("talk")) { 
+				} else if (separate[0].equals("talk")) {
 					if (separate.length > 1) {
 						talkNPC(separate[1]);
 					} else {
 						Game.print("talk to who?");
+					}
+				} else if (separate[0].equals("give")) {
+					if (separate.length > 2) {
+						giveItem(separate[1], separate[2]);
+					} else {
+						Game.print("give what to who?");
 					}
 				} else {
 					Game.print("You can't do that!");
@@ -341,7 +371,6 @@ public class Game {
 			} catch (Exception ex) {
 				Game.print("Invalid command.");
 			}
-
 			Game.print("");
 			Game.print("What would you like to do?");
 		};

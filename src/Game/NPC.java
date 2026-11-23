@@ -26,6 +26,10 @@ public class NPC {
 		Game.print("You can't talk to Bobo!");
 	}
 	
+	public void give(Item i) {
+		Game.print("He don't want your stinky item!");
+	}
+	
 	public int getResponse(String[] d) {
 		int num = 0;
 		for (int x = 0; x < d.length; x++) {
