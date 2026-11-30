@@ -16,7 +16,7 @@ public class Wood extends Item{
 			} else {
 				Game.getCurrentRoom().getExit(4).setLock(false);
 				usedWood = true;
-				Game.print("You use the wood to fix the broken ladder! You can now head up to the treehouse!");
+				Game.print("You use the hammer and the wood to fix the broken ladder! You can now head up to the treehouse... if you dare!");
 			}
 		} else
 			Game.print("You don't see any way to use the wood here.");

@@ -27,7 +27,7 @@ public class Game {
 	static Room currentRoom = World.buildWorld();
 	public static HashMap<String, String> descriptions;
 	public static ArrayList<Item> inventory = new ArrayList<>();
-
+	public static boolean baby = false;
 	public static void makeMap() {
 		descriptions = new HashMap<>();
 		try {
@@ -159,7 +159,7 @@ public class Game {
 				Game.print("You don't see that item anywhere");
 			}
 		} else {
-			item.use();
+			item.open();
 		}
 	}
 
@@ -173,7 +173,7 @@ public class Game {
 				Game.print("You don't see that item anywhere");
 			}
 		} else {
-			item.use();
+			item.close();
 		}
 	}
 
@@ -187,10 +187,19 @@ public class Game {
 				Game.print("You don't see that item anywhere");
 			}
 		} else {
-			item.use();
+			item.read();
 		}
 	}
 
+	public static void liftItem(String n) {
+		Item item = findItem(n);
+		if (item == null) {
+			Game.print("You don't have that item in your inventory!");
+			} else {
+				item.lift();
+			}
+		} 
+	
 	public static void giveItem(String i, String n) {
 		Item item = findItem(i);
 		if (item == null) {
@@ -288,8 +297,9 @@ public class Game {
 			String[] separate = command.split(" ");
 
 			try {
-
-				if (separate[0].equals("i")) {
+				if (baby) {
+					frame.dispose();
+				} else if (separate[0].equals("i")) {
 
 					Game.print(inventory);
 
@@ -317,8 +327,6 @@ public class Game {
 					}
 
 				} else if (separate[0].equals("exit")) {
-
-					Game.print("You Escaped!");
 					frame.dispose();
 
 				} else if (separate[0].equals("load")) {
@@ -365,7 +373,13 @@ public class Game {
 					} else {
 						Game.print("give what to who?");
 					}
-				} else {
+				}  else if (separate[0].equals("lift")) {
+					if (separate.length > 1) {
+						liftItem(separate[1]);
+					} else {
+						Game.print("lift what?");
+					}
+				}else {
 					Game.print("You can't do that!");
 				}
 			} catch (Exception ex) {

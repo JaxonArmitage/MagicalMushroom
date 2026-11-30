@@ -15,13 +15,13 @@ public class World {
 		Room treehouse = new Room("Treehouse");
 		Room fog = new Room("Fog");
 		Room mushroomForest = new Room("MushroomForest");
-		Item fan = new Item("fan"); 
+		Item fan = new Item("deadfan"); 
 		Item sleepingBag = new Item("sleepingbag");
 		Item lantern = new Item("lantern");
 		Item fish = new Item("fish");
 		Item chair = new Item("chair");
 		Item tacklebox = new Tacklebox();
-		Item batteries = new Item("batteries");
+		Item batteries = new Batteries();
 		Item birdnest = new Birdsnest();
 		NPC mushroomgod = new MushroomGod();
 		tent.addItem(sleepingBag);
@@ -49,7 +49,7 @@ public class World {
 		tacklebox.setWeight("h");
 		mushroomForest.setLock(true);
 		treehouse.setLock(true);
-		mossLands.addNPC(mushroomgod); //TEST normally in mushroomForest
+		mushroomForest.addNPC(mushroomgod); 
 		return tent;
 	}
 }

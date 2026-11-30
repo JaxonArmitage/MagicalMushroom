@@ -48,4 +48,8 @@ public class Item implements Serializable {
 	public void read() {
 		Game.print("You can not read this item!");
 	}
+	
+	public void lift() {
+		Game.print("Lifting this item does nothing!");
+	}
 }

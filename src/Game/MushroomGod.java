@@ -102,7 +102,7 @@ public class MushroomGod extends NPC {
 				return 0;
 			}
 		} else if (c == 6) {
-			say("You just wasted one of your wishes! Just kidding im not a genie!");
+			say("You just wasted one of your wishes! Just kidding im not a genie! Please give me something of yours so I can help you leave!");
 			return 6;
 		} else if (c == 4) {
 			say("Do you still think im weird?");
@@ -124,7 +124,7 @@ public class MushroomGod extends NPC {
 				return 0;
 			}
 		} else if (c == 7) {
-			say("You're my friend now wether you like it or not!");
+			say("You're my friend now wether you like it or not! Please give me something of yours so I can help you leave!");
 			return 7;
 		} else if (c == 5) {
 			say("You are pretty nice!");
@@ -142,7 +142,7 @@ public class MushroomGod extends NPC {
 				return 0;
 			}
 		} else if (c == 8) {
-			say("You're a cool guy! I like you!");
+			say("You're a cool guy! I like you! There is a way to escape but you have to give me something specific to do it. Thats the last hint you get!");
 			return 8;
 		} else {
 			return 0;
@@ -190,7 +190,7 @@ public class MushroomGod extends NPC {
 			}
 		} else if (c == 11) {
 			say("Now you know my secret! There is no way to leave! Or is there...");
-			return 6;
+			return 11;
 		} else if (c == 12) {
 			say("I can give you a hint to find something if you solve my riddle! Why did the mushroom cross the road?");
 			String[] responses = { "To get to the other side?", "To find a mushroom girlfriend?",
@@ -211,8 +211,8 @@ public class MushroomGod extends NPC {
 				return 0;
 			}
 		} else if (c == 13) {
-			say("Sorry I tricked you... There was no correct answer...");
-			return 7;
+			say("Sorry I tricked you... There was no correct answer... There is a way to leave though. You have to give me something specific of yours!");
+			return 13;
 		} else if (c == 14) {
 			say("I'm so glad you're enjoying it here!");
 			String[] responses = { "I want to stay here forever!", "Are you my soulmate?" };
@@ -229,7 +229,7 @@ public class MushroomGod extends NPC {
 				return 0;
 			}
 		} else if (c == 15) {
-			say("You can leave by using me!");
+			say("Can you give me your sleepingbag so I can help you get out of here!");
 			return 15;
 		} else {
 			return 0;
@@ -239,9 +239,13 @@ public class MushroomGod extends NPC {
 	@Override
 	public void give(Item i) {
 		if(i.getItem().equals("sleepingbag")) {
-			say("Wow! that looks nice and cozy! Thank you so much! Here is one of my prized posessions! A magical spyglass that can be used to see and interact with the past!");
-			Game.inventory.remove(i);
-			Game.inventory.add(new Item("magicalspyglass"));
+			if(convoNumber == 6 || convoNumber == 7 || convoNumber == 8 || convoNumber == 11 || convoNumber == 13 || convoNumber == 15) {
+				say("Wow! that looks nice and cozy! Thank you so much! Here is one of my prized posessions! A magical spyglass that can be used to see and interact with the past! I recommend using it somewhere that seems like something important happened in the past there!");
+				Game.inventory.remove(i);
+				Game.inventory.add(new Spyglass());
+			} else {
+				say("I would like to talk to you a little more before I take your stuff!");
+			}
 		} else {
 			say("I don't want that!");
 		}

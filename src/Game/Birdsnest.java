@@ -18,7 +18,7 @@ public class Birdsnest extends Item {
 				usedBirdsnest = true;
 				Game.inventory.add(new Item("magicalKey"));
 				Game.inventory.remove(item);
-				Game.print("You press the button on the birdnest and it exploded and left a floating magical key! You catch the key and put it in your pocket!");
+				Game.print("You press the button on the birdnest and it exploded and left a floating magicalkey! You catch the key and put it in your pocket! This will definitely be useful!");
 			}
 		}
 	}
