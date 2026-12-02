@@ -1,0 +1,39 @@
+take sleepingbag
+go south
+go east
+open tacklebox
+take hammer
+use hammer
+take wood
+go west
+go south
+use wood
+go up
+take batteries
+take deadfan
+use batteries
+go down
+go north
+go west
+use fan
+go west
+talk to mushroomgod
+2
+talk to mushroomgod
+2
+talk to mushroomgod
+2
+talk to mushroomgod
+give sleepingbag to mushroomgod
+go east
+go east
+go south
+use spyglass
+take babymushroomgod
+go north
+go west
+go west
+lift babymushroomgod
+(type anything to close window)
+(All of the other items are just distractions
+or can't be put in your inventory)

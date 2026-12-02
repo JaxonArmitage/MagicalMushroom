@@ -1,6 +1,7 @@
 package Game;
 
 public class Birdsnest extends Item {
+	private static final long serialVersionUID = 1L;
 	private boolean usedBirdsnest;
 
 	public Birdsnest() {

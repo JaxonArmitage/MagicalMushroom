@@ -1,6 +1,7 @@
 package Game;
 
 public class Fan extends Item{
+	private static final long serialVersionUID = 1L;
 	private boolean usedFan;
 	
 	public Fan() {

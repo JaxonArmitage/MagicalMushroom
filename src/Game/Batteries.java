@@ -2,6 +2,8 @@ package Game;
 
 public class Batteries extends Item {
 
+	private static final long serialVersionUID = 1L;
+
 	public Batteries() {
 		super("batteries");
 	}

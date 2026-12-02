@@ -1,6 +1,8 @@
 package Game;
 
 public class MushroomGod extends NPC {
+	private static final long serialVersionUID = 1L;
+
 	public MushroomGod() {
 		super("mushroomgod");
 	}

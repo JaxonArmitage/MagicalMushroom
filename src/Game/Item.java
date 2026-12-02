@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 public class Item implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
 	private String name;
 	private String weight;
 	
@@ -52,4 +53,9 @@ public class Item implements Serializable {
 	public void lift() {
 		Game.print("Lifting this item does nothing!");
 	}
+	
+	public void eat() {
+		Game.print("You do not want to eat that...");
+	}
+	
 }

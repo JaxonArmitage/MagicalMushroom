@@ -1,6 +1,7 @@
 package Game;
 
 public class Wood extends Item{
+	private static final long serialVersionUID = 1L;
 	private boolean usedWood;
 	
 	public Wood() {

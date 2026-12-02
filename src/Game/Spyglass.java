@@ -1,6 +1,7 @@
 package Game;
 
 public class Spyglass extends Item{
+	private static final long serialVersionUID = 1L;
 	private boolean usedSpyglass;
 	
 	public Spyglass() {

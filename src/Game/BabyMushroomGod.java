@@ -1,6 +1,7 @@
 package Game;
 
 public class BabyMushroomGod extends Item {
+	private static final long serialVersionUID = 1L;
 	public boolean usedBaby;
 
 	public BabyMushroomGod() {

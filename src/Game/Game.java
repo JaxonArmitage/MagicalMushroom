@@ -28,6 +28,7 @@ public class Game {
 	public static HashMap<String, String> descriptions;
 	public static ArrayList<Item> inventory = new ArrayList<>();
 	public static boolean baby = false;
+
 	public static void makeMap() {
 		descriptions = new HashMap<>();
 		try {
@@ -84,13 +85,15 @@ public class Game {
 		}
 	}
 
+	@SuppressWarnings("unchecked")
 	public static void loadGame() {
 		try {
 			File saveFile = new File("save0.sav");
-			ObjectInputStream inStream = new ObjectInputStream(new FileInputStream(saveFile));
-			currentRoom = (Room) inStream.readObject();
-			Room.setRooms((HashMap<String, Room>) inStream.readObject());
-			inventory = (ArrayList<Item>) inStream.readObject();
+			try (ObjectInputStream inStream = new ObjectInputStream(new FileInputStream(saveFile))) {
+				currentRoom = (Room) inStream.readObject();
+				Room.setRooms((HashMap<String, Room>) inStream.readObject());
+				inventory = (ArrayList<Item>) inStream.readObject();
+			}
 		} catch (Exception ex) {
 			ex.printStackTrace();
 		}
@@ -109,7 +112,7 @@ public class Game {
 				inventory.add(currentRoom.getItem(n));
 				currentRoom.removeItem(n);
 			} else {
-				Game.print("You can't pick up a " + n + "!");
+				Game.print("You can't pick up the " + n + "!");
 			}
 		}
 	}
@@ -194,12 +197,12 @@ public class Game {
 	public static void liftItem(String n) {
 		Item item = findItem(n);
 		if (item == null) {
-			Game.print("You don't have that item in your inventory!");
-			} else {
-				item.lift();
-			}
-		} 
-	
+			Game.print("You can't lift that item! If only it were lighter... like a baby!");
+		} else {
+			item.lift();
+		}
+	}
+
 	public static void giveItem(String i, String n) {
 		Item item = findItem(i);
 		if (item == null) {
@@ -220,6 +223,15 @@ public class Game {
 			Game.print("That NPC is not in this room!");
 		} else {
 			x.talk();
+		}
+	}
+
+	public static void eatItem(String n) {
+		Item item = findItem(n);
+		if (item == null) {
+			Game.print("Weird you are thinking about eating something you don't even have!");
+		} else {
+			item.eat();
 		}
 	}
 
@@ -373,13 +385,19 @@ public class Game {
 					} else {
 						Game.print("give what to who?");
 					}
-				}  else if (separate[0].equals("lift")) {
+				} else if (separate[0].equals("lift")) {
 					if (separate.length > 1) {
 						liftItem(separate[1]);
 					} else {
 						Game.print("lift what?");
 					}
-				}else {
+				} else if (separate[0].equals("eat")) {
+					if (separate.length > 1) {
+						eatItem(separate[1]);
+					} else {
+						Game.print("eat what?");
+					}
+				} else {
 					Game.print("You can't do that!");
 				}
 			} catch (Exception ex) {

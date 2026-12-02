@@ -1,9 +1,8 @@
 package Game;
 
 public class Tacklebox extends Item {
+	private static final long serialVersionUID = 1L;
 	private boolean openTacklebox;
-	private boolean keyAppear;
-	private boolean hammerAppear;
 
 	public Tacklebox() {
 		super("tacklebox");

@@ -1,7 +1,5 @@
 package Game;
 
-import java.util.Scanner;
-
 public class World {
 
 	public static void main(String[] args) {
@@ -15,7 +13,7 @@ public class World {
 		Room treehouse = new Room("Treehouse");
 		Room fog = new Room("Fog");
 		Room mushroomForest = new Room("MushroomForest");
-		Item fan = new Item("deadfan"); 
+		Item deadFan = new Item("deadfan"); 
 		Item sleepingBag = new Item("sleepingbag");
 		Item lantern = new Item("lantern");
 		Item fish = new Item("fish");
@@ -23,15 +21,21 @@ public class World {
 		Item tacklebox = new Tacklebox();
 		Item batteries = new Batteries();
 		Item birdnest = new Birdsnest();
+		Item beanbagChair = new Item("beanbagchair");
+		Item mushroom = new Mushroom();
+		Item fogItem = new Fog();
 		NPC mushroomgod = new MushroomGod();
 		tent.addItem(sleepingBag);
 		tent.addItem(lantern);
 		pond.addItem(fish);
 		pond.addItem(chair);
 		pond.addItem(tacklebox);
+		fog.addItem(fogItem);
 		treehouse.addItem(batteries);
 		treehouse.addItem(birdnest);
-		treehouse.addItem(fan);
+		treehouse.addItem(deadFan);
+		treehouse.addItem(beanbagChair);
+		mushroomForest.addItem(mushroom);
 		tent.addExit(mossLands, 3); // 5 down
 		mossLands.addExit(tent, 2); // 4 up
 		mossLands.addExit(fog, 1); // 3 south
@@ -47,8 +51,9 @@ public class World {
 		fish.setWeight("h");
 		chair.setWeight("h");
 		tacklebox.setWeight("h");
-		mushroomForest.setLock(true);
-		treehouse.setLock(true);
+		beanbagChair.setWeight("h");
+		mushroomForest.setLock(true); //true unless testing
+		treehouse.setLock(true); //true unless testing
 		mushroomForest.addNPC(mushroomgod); 
 		return tent;
 	}

@@ -1,8 +1,11 @@
 package Game;
 
+import java.io.Serializable;
+
 import javax.swing.JOptionPane;
 
-public class NPC {
+public class NPC implements Serializable{
+	private static final long serialVersionUID = 1L;
 	private String name;
 
 	public NPC(String n) {
