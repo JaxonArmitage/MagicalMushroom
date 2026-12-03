@@ -9,13 +9,13 @@ to your West, You can see very small huts in the distance to your south, and you
 #
 Pond
 You are standing on the dock of a small pond. You seem to have teleported to this dock once you got close enough to the water sound. 
-You see fish swimming around, a tacklebox that somehow has infinite weight,and a large wooden chair. Looks like a cozy fishing spot.
+You see fish swimming around, a tacklebox that somehow has infinite weight, and a large wooden chair. Looks like a cozy fishing spot.
 You can go back to the Moss to your West.
 #
 AbandonedVillage
 You found an abandoned village! The small huts kept growing as you got closer and now you realize the 
 huts were massive! all the buildings and supplies are abandoned and useless but you see a tree house on the tree next to you! 
-A broken ladder leads up to the tree house. Maybe you will be able to fix it with something...
+A broken ladder thats missing some wood leads up to the tree house. Maybe you will be able to fix it with something...
 Hopefully you aren't scared of heights because the ladder is not short!
 #
 Fog
@@ -29,6 +29,6 @@ don't look down!
 #
 MushroomForest
 The fog has cleared and you find yourself in a beautiful mushroom forest! 
-There is every kind of mushroom and a mushroomgod in the distance! You can go back to the fog if you want to. 
-Thats to the East if you somehow forgot.
+There is every kind of mushroom and a mushroomgod in the distance! The mushroomgod is very large but looks down on you 
+with a calming presence. You can go back to the fog if you want to. Thats to the East if you somehow forgot.
 #

@@ -13,7 +13,8 @@ public class Tacklebox extends Item {
 	public void open() {
 		if (Game.getCurrentRoom().getName().equals("Pond")) {
 			if (openTacklebox == false) {
-				Game.print("You open the super heavy tacklebox! It starts to float away but as it is flying it flips and drops out a hammer and a notmagicalkey!");
+				Game.print(
+						"You open the super heavy tacklebox! It starts to float away but as it is flying it flips and drops out a hammer and a notmagicalkey!");
 				Game.getCurrentRoom().addItem(new Hammer());
 				Game.getCurrentRoom().addItem(new Item("notmagicalkey"));
 				openTacklebox = true;

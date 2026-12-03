@@ -416,37 +416,6 @@ public class Game {
 		inputField.requestFocusInWindow();
 	}
 
-	public static void runGame() {
-		makeMap();
-		String command = "";
-		Scanner input = new Scanner(System.in);
-		Game.print("You are in the " + currentRoom);
-		while (!command.equals("exit")) {
-			Game.print("What would you like to do? ");
-			command = input.nextLine().toLowerCase();
-			command = command.replaceAll("\\b(the|to)\\b", "");
-			command = command.replaceAll("\\s+", " ");
-			Game.print("You would like to: " + command);
-			String[] seperate = command.split(" ");
-			if (seperate[0].equals("i")) {
-				Game.print(inventory);
-			} else if (seperate[0].equals("take")) {
-				if (seperate.length > 1) {
-					takeItem(seperate[1]);
-				} else {
-					Game.print("Error no item entered to take!");
-				}
-			} else if (seperate[0].equals("go")) {
-				move(seperate[1]);
-				Game.print("You are in the " + currentRoom);
-			} else {
-				print("You can't do that!");
-			}
-		} // end while
-		input.close();
-		System.out.println("You Escaped!");
-	} // end runGame()
-
 	public static void print(Object text) {
 		if (outputArea != null) {
 			outputArea.append(text + "\n");

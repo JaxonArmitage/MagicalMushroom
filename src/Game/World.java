@@ -13,7 +13,7 @@ public class World {
 		Room treehouse = new Room("Treehouse");
 		Room fog = new Room("Fog");
 		Room mushroomForest = new Room("MushroomForest");
-		Item deadFan = new Item("deadfan"); 
+		Item deadFan = new Item("deadfan");
 		Item sleepingBag = new Item("sleepingbag");
 		Item lantern = new Item("lantern");
 		Item fish = new Item("fish");
@@ -52,9 +52,9 @@ public class World {
 		chair.setWeight("h");
 		tacklebox.setWeight("h");
 		beanbagChair.setWeight("h");
-		mushroomForest.setLock(true); //true unless testing
-		treehouse.setLock(true); //true unless testing
-		mushroomForest.addNPC(mushroomgod); 
+		mushroomForest.setLock(true); // true unless testing
+		treehouse.setLock(true); // true unless testing
+		mushroomForest.addNPC(mushroomgod);
 		return tent;
 	}
 }

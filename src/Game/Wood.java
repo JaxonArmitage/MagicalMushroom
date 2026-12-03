@@ -1,9 +1,9 @@
 package Game;
 
-public class Wood extends Item{
+public class Wood extends Item {
 	private static final long serialVersionUID = 1L;
 	private boolean usedWood;
-	
+
 	public Wood() {
 		super("wood");
 		usedWood = false;
@@ -17,7 +17,8 @@ public class Wood extends Item{
 			} else {
 				Game.getCurrentRoom().getExit(4).setLock(false);
 				usedWood = true;
-				Game.print("You use the hammer and the wood to fix the broken ladder! You can now head up to the treehouse... if you dare!");
+				Game.print(
+						"You use the hammer and the wood to fix the broken ladder! You can now head up to the treehouse... if you dare!");
 			}
 		} else
 			Game.print("You don't see any way to use the wood here.");

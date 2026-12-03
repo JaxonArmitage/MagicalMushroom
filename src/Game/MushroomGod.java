@@ -240,8 +240,9 @@ public class MushroomGod extends NPC {
 
 	@Override
 	public void give(Item i) {
-		if(i.getItem().equals("sleepingbag")) {
-			if(convoNumber == 6 || convoNumber == 7 || convoNumber == 8 || convoNumber == 11 || convoNumber == 13 || convoNumber == 15) {
+		if (i.getItem().equals("sleepingbag")) {
+			if (convoNumber == 6 || convoNumber == 7 || convoNumber == 8 || convoNumber == 11 || convoNumber == 13
+					|| convoNumber == 15) {
 				say("Wow! that looks nice and cozy! Thank you so much! Here is one of my prized posessions! A magical spyglass that can be used to see and interact with the past! I recommend using it somewhere that seems like something important happened in the past there!");
 				Game.inventory.remove(i);
 				Game.inventory.add(new Spyglass());
@@ -252,5 +253,5 @@ public class MushroomGod extends NPC {
 			say("I don't want that!");
 		}
 	}
-	
+
 }

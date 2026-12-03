@@ -1,9 +1,9 @@
 package Game;
 
-public class Hammer extends Item{
+public class Hammer extends Item {
 	private static final long serialVersionUID = 1L;
 	private boolean usedHammer;
-	
+
 	public Hammer() {
 		super("hammer");
 		usedHammer = false;

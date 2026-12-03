@@ -9,6 +9,7 @@ public class Fog extends Item {
 
 	@Override
 	public void eat() {
-		Game.print("You take a bite at the fog! You are very weird for trying that...  but the fog tastes like cotton candy!");
+		Game.print(
+				"You take a bite at the fog! You are very weird for trying that...  but the fog tastes like cotton candy!");
 	}
 }
